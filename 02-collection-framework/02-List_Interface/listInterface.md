@@ -288,3 +288,243 @@ if (!names.isEmpty()) {
 - `size()` returns the total number of elements, not the last index.
 - `isEmpty()` checks whether the List contains any elements.
 - Accessing an invalid index throws `IndexOutOfBoundsException`.
+
+# Understanding List<String> names = new ArrayList<>();
+
+Before learning the methods of the List interface, let's understand what this statement actually means.
+
+```java
+List<String> names = new ArrayList<>();
+```
+
+This single statement involves interfaces, classes, generics, reference variables, objects, constructors and the diamond operator.
+
+## 1. List
+
+```java
+List<String>
+```
+
+- `List` is an interface in the Java Collection Framework.
+- It represents an ordered collection of elements.
+- It maintains the sequence of elements.
+- It allows duplicate elements.
+- It provides index-based access.
+- Implementations such as `ArrayList` allow null values.
+
+**Why is List an interface?**
+
+An interface acts as a blueprint or contract. It defines which operations are available but does not provide the complete implementation of those operations.
+
+For example, the List interface defines operations such as:
+- `add()`
+- `get()`
+- `remove()`
+- `set()`
+
+The implementing classes provide the actual working implementation.
+
+Since List is an interface, we cannot directly create its object.
+
+```java
+List<String> names = new List<>(); // Invalid
+```
+
+## 2. String – Generic Type
+
+```java
+List<String>
+```
+
+`<String>` represents the generic type parameter.
+
+Generics allow us to specify what type of elements a collection can store.
+
+For example:
+
+```java
+List<String> names = new ArrayList<>();
+List<Integer> numbers = new ArrayList<>();
+List<Double> prices = new ArrayList<>();
+```
+
+Here:
+
+- `String` means the List stores String elements.
+- `Integer` means the List stores Integer elements.
+- `Double` means the List stores Double elements.
+
+### What is E in List<E>?
+
+The original declaration of the List interface is:
+
+```java
+public interface List<E> extends Collection<E>
+```
+
+Here, `E` is a type parameter. It acts as a placeholder for the element type.
+
+When we write:
+
+```java
+List<String>
+```
+
+The type parameter `E` is specified as `String`.
+
+### Why do we use Generics?
+
+Generics provide **type safety at compile time**.
+
+For example:
+
+```java
+List<String> names = new ArrayList<>();
+
+names.add("Pam");
+names.add("Anna");
+
+names.add(100); // Compile-time error
+```
+
+Since the List is declared to store String elements, Java prevents us from adding an Integer.
+
+## 3. Angle Brackets < >
+
+The symbols `< >` are called angle brackets.
+
+They are used to specify generic type parameters.
+
+```java
+List<String>
+```
+
+Here, `String` is the generic type argument.
+
+## 4. names – Reference Variable
+
+```java
+List<String> names
+```
+
+- `names` is a reference variable.
+- It refers to the ArrayList object created in memory.
+- It allows us to access the object's methods.
+
+The reference variable is declared using the List interface as its reference type.
+
+## 5. new – Object Creation
+
+```java
+new ArrayList<>()
+```
+
+The `new` keyword is used to create an object.
+
+In this statement:
+
+- Memory is allocated for the new object.
+- The constructor is invoked to initialise it.
+- A reference to the created object is returned.
+
+The object is created in heap memory.
+
+**Important:** `new` is one way to create objects in Java. Objects can also be obtained through other mechanisms, such as factory methods.
+
+## 6. ArrayList – Class
+
+```java
+new ArrayList<>()
+```
+
+- `ArrayList` is a concrete class.
+- It implements the List interface.
+- It provides the actual implementation of the operations defined by List.
+
+Remember:
+
+- `List` defines **what operations are available**.
+- `ArrayList` provides **how those operations are implemented**.
+
+## 7. Diamond Operator <>
+
+```java
+new ArrayList<>()
+```
+
+The empty angle brackets `<>` are called the **diamond operator**.
+
+It allows Java to infer the generic type from the context.
+
+For example:
+
+```java
+List<String> names = new ArrayList<>();
+```
+
+Java understands that the ArrayList should also use the String type.
+
+It is equivalent to writing:
+
+```java
+List<String> names = new ArrayList<String>();
+```
+
+Therefore, we don't need to repeat the generic type on both sides.
+
+## 8. Parentheses ( )
+
+```java
+new ArrayList<>()
+```
+
+The parentheses indicate a constructor invocation.
+
+A constructor is a special member of a class used to initialise an object when it is created.
+
+Here, the no-argument constructor of ArrayList is called.
+
+At a high level, it initialises an empty ArrayList.
+
+No elements have been added yet.
+
+We will understand the internal working of ArrayList separately.
+
+---
+
+## Complete Breakdown
+
+```java
+List<String> names = new ArrayList<>();
+```
+
+| Part | Meaning |
+|---|---|
+| `List` | Interface and reference type |
+| `<String>` | Generic type argument |
+| `names` | Reference variable |
+| `=` | Assignment operator |
+| `new` | Creates an object |
+| `ArrayList` | Concrete class implementing List |
+| `<>` | Diamond operator |
+| `()` | Constructor invocation |
+
+### Final Understanding
+
+```text
+List<String> names = new ArrayList<>();
+     |       |             |
+     |       |             └── Creates an ArrayList object
+     |       |
+     |       └── Reference variable
+     |
+     └── List interface with String as its element type
+```
+
+**Remember:**
+
+We use the List interface as the reference type and ArrayList as the implementation class.
+
+This gives us flexibility to change the implementation without changing the rest of the code, as long as the replacement class implements List and supports the operations we use.
+
+
